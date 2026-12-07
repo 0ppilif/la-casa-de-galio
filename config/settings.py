@@ -15,9 +15,9 @@ load_dotenv(os.path.join(BASE_DIR, '.env'))
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 # Leer el modo debug desde el .env (retorna True si el texto es 'True')
-DEBUG = os.getenv('DEBUG', 'False') == 'True'
+DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '54.146.66.26']
 
 # Application definition
 INSTALLED_APPS = [
@@ -29,6 +29,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'tiendaApp',
     'bodegaApp',
+    'rest_framework',
+    'drf_spectacular',
+    'galioApi',
 ]
 
 MIDDLEWARE = [
@@ -112,3 +115,38 @@ MAILERS = {
 # Redirecciones de Autenticación
 LOGIN_REDIRECT_URL = '/tienda/dashboard/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+from datetime import timedelta
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API RESTful - La Casa de Galio',
+    'DESCRIPTION': 'Servicios REST para integración de inventario (Computadores, Figuras 3D) y registro de Ventas.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'SECURITY': [{'BearerAuth': []}],
+    'COMPONENTS': {
+        'securitySchemes': {
+            'BearerAuth': {
+                'type': 'http',
+                'scheme': 'bearer',
+                'bearerFormat': 'JWT',
+            }
+        }
+    },
+}
