@@ -18,4 +18,6 @@ urlpatterns = [
     path('mantenedor/usuarios/modificar/<int:id>/', views.modificar_usuario, name='modificar_usuario'),
     path('mantenedor/usuarios/eliminar/<int:id>/', views.eliminar_usuario, name='eliminar_usuario'),
     path('transaccion/venta/', views.registrar_venta, name='registrar_venta'),
+    path('registro/', views.registro_cliente, name='registro_cliente'),
+    path('comprar/<str:tipo>/<int:id>/', views.comprar_producto, name='comprar_producto'),
 ]

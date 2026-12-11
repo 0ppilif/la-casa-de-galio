@@ -56,7 +56,18 @@
                     <li><strong>Tarjeta Gráfica:</strong> {{ pc.gpu }}</li>
                     <li><strong>RAM:</strong> {{ pc.ram }}</li>
                 </ul>
-                <!-- Botones Modificar y Eliminar al final de la tarjeta -->
+                <div class="mt-auto">
+                    {% if pc.vendido %}
+                        <button class="btn btn-secondary w-100" disabled>Vendido</button>
+                    {% elif user.is_authenticated %}
+                        <form method="post" action="{% url 'comprar_producto' 'pc' pc.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success w-100" onclick="return confirm('¿Confirmar compra de {{ pc.nombre }} por ${{ pc.precio }}?');">Comprar</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary w-100">Inicia sesión para comprar</a>
+                    {% endif %}
+                </div>
 
             </div>
         </div>

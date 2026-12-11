@@ -15,7 +15,8 @@
                         <button type="submit" class="btn btn-success">Ingresar</button>
                     </div>
                     <div class="text-center mt-3">
-                        <a href="{% url 'password_reset' %}" class="text-decoration-none">¿Olvidaste tu contraseña?</a>
+                        <p class="mb-1">¿No tienes cuenta? <a href="{% url 'registro_cliente' %}" class="fw-bold text-decoration-none">Regístrate aquí</a></p>
+                        <a href="{% url 'password_reset' %}" class="text-decoration-none small">¿Olvidaste tu contraseña?</a>
                     </div>
                 </form>
             </div>

@@ -24,9 +24,8 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                         <li class="nav-item">
-                            <!-- Aquí estaba el problema, ahora sí apunta a la bienvenida -->
                             <a class="nav-link" href="{% url 'inicio_global' %}">Inicio</a>
                         </li>
                         <li class="nav-item">
@@ -35,6 +34,29 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'home_bodega' %}">Impresiones 3D</a>
                         </li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <span class="nav-link text-success fw-bold">Hola, {{ user.username }}</span>
+                            </li>
+                            {% if user.is_staff or user.is_superuser or user.username == 'ola' or user.groups.all %}
+                            <li class="nav-item">
+                                <a class="btn btn-outline-warning btn-sm" href="{% url 'dashboard' %}">Panel</a>
+                            </li>
+                            {% endif %}
+                            <li class="nav-item">
+                                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="btn btn-primary btn-sm" href="{% url 'login' %}">Iniciar Sesión</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-outline-light btn-sm" href="{% url 'registro_cliente' %}">Registrarse</a>
+                            </li>
+                        {% endif %}
                     </ul>
                 </div>
             </div>

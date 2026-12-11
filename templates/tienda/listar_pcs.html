@@ -3,8 +3,10 @@
 <div class="row">
     <div class="col">
         <h2 class="mb-3">Gestión de Computadores</h2>
-        <a href="{% url 'agregar_pc' %}" class="btn btn-primary mb-3">Nuevo Computador</a>
-        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Volver al Panel</a>
+        <div class="d-flex gap-2 mb-3">
+          <a href="{% url 'agregar_pc' %}" class="btn btn-primary">Nuevo Computador</a>
+          <a href="{% url 'dashboard' %}" class="btn btn-secondary">Volver al Panel</a>
+      </div>
         <div class="table-responsive">
             <table class="table table-striped table-bordered shadow-sm">
                 <thead class="table-dark">
